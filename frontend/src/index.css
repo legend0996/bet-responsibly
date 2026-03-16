@@ -1,0 +1,210 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #0f172a;
+  color: #ffffff;
+  min-height: 100vh;
+}
+
+code {
+  font-family: 'JetBrains Mono', source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* Game animations */
+@keyframes planeFly {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+  25% {
+    transform: translate(2px, -2px) rotate(-2deg);
+  }
+  50% {
+    transform: translate(0, -4px) rotate(0deg);
+  }
+  75% {
+    transform: translate(-2px, -2px) rotate(2deg);
+  }
+  100% {
+    transform: translate(0, 0) rotate(0deg);
+  }
+}
+
+.plane-animation {
+  animation: planeFly 0.5s ease-in-out infinite;
+}
+
+/* Multiplier glow effect */
+@keyframes multiplierGlow {
+  0%, 100% {
+    text-shadow: 0 0 10px rgba(34, 197, 94, 0.5);
+  }
+  50% {
+    text-shadow: 0 0 20px rgba(34, 197, 94, 0.8), 0 0 30px rgba(34, 197, 94, 0.4);
+  }
+}
+
+.multiplier-glow {
+  animation: multiplierGlow 1s ease-in-out infinite;
+}
+
+/* Crash animation */
+@keyframes crashShake {
+  0%, 100% { transform: translateX(0); }
+  10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+  20%, 40%, 60%, 80% { transform: translateX(5px); }
+}
+
+.crash-animation {
+  animation: crashShake 0.5s ease-in-out;
+}
+
+/* Button hover effects */
+.btn-primary {
+  @apply bg-primary hover:bg-primary-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200 transform hover:scale-105 active:scale-95;
+}
+
+.btn-secondary {
+  @apply bg-secondary hover:bg-secondary-light text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200;
+}
+
+.btn-danger {
+  @apply bg-danger hover:bg-danger-dark text-white font-semibold py-3 px-6 rounded-lg transition-all duration-200;
+}
+
+/* Card styles */
+.card {
+  @apply bg-dark-card rounded-xl border border-gray-700 shadow-lg;
+}
+
+/* Input styles */
+.input-field {
+  @apply w-full bg-secondary-dark border border-gray-600 rounded-lg px-4 py-3 text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent transition-all;
+}
+
+/* Glass effect */
+.glass {
+  @apply bg-white/5 backdrop-blur-md border border-white/10;
+}
+
+/* Gradient backgrounds */
+.gradient-bg {
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+}
+
+/* Game canvas background */
+.game-canvas {
+  background: radial-gradient(ellipse at center, #1e293b 0%, #0f172a 70%);
+}
+
+/* History item colors based on multiplier */
+.history-low {
+  @apply text-danger;
+}
+
+.history-medium {
+  @apply text-warning;
+}
+
+.history-high {
+  @apply text-primary;
+}
+
+.history-very-high {
+  @apply text-info;
+}
+
+/* Chat message styles */
+.chat-message {
+  @apply py-2 px-3 rounded-lg mb-1;
+}
+
+.chat-message-own {
+  @apply bg-primary/20 border-l-2 border-primary;
+}
+
+.chat-message-other {
+  @apply bg-secondary/50;
+}
+
+/* Responsive utilities */
+@media (max-width: 768px) {
+  .hide-mobile {
+    display: none !important;
+  }
+}
+
+@media (min-width: 769px) {
+  .hide-desktop {
+    display: none !important;
+  }
+}
+
+/* Loading spinner */
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.spinner {
+  animation: spin 1s linear infinite;
+}
+
+/* Toast notifications */
+.Toastify__toast {
+  border-radius: 0.5rem !important;
+}
+
+.Toastify__toast--success {
+  background: #16a34a !important;
+}
+
+.Toastify__toast--error {
+  background: #dc2626 !important;
+}
+
+.Toastify__toast--warning {
+  background: #d97706 !important;
+}
+
+.Toastify__toast--info {
+  background: #2563eb !important;
+}
