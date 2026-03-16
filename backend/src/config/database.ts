@@ -16,14 +16,23 @@ interface ExtendedPool extends Pool {
   getConnection: () => Promise<PoolClient & { execute: (sql: string, values?: any[]) => Promise<any>; beginTransaction: () => Promise<void>; commit: () => Promise<void>; rollback: () => Promise<void> }>;
 }
 
-const pool = new Pool({
-  host: process.env.DB_HOST || 'localhost',
-  port: parseInt(process.env.DB_PORT || '5432'),
-  user: process.env.DB_USER || 'postgres',
-  password: process.env.DB_PASSWORD || '',
-  database: process.env.DB_NAME || 'bet_responsibility',
-  max: 10,
-});
+const pool = new Pool(
+  process.env.DATABASE_URL
+    ? {
+        connectionString: process.env.DATABASE_URL,
+        ssl: { rejectUnauthorized: false },
+        max: 10,
+      }
+    : {
+        host: process.env.DB_HOST || 'localhost',
+        port: parseInt(process.env.DB_PORT || '5432'),
+        user: process.env.DB_USER || 'postgres',
+        password: process.env.DB_PASSWORD || '',
+        database: process.env.DB_NAME || 'bet_responsibility',
+        ssl: process.env.DB_HOST?.includes('neon.tech') ? { rejectUnauthorized: false } : false,
+        max: 10,
+      }
+);
 
 const extendedPool = pool as ExtendedPool;
 
@@ -57,7 +66,7 @@ extendedPool.query('SELECT 1')
   .then(() => {
     console.log('Database connected successfully');
   })
-  .catch((err) => {
+  .catch((err: Error) => {
     console.error('Database connection failed:', err.message);
   });
 
